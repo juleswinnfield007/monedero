@@ -1,0 +1,243 @@
+/* ========================================
+   1. RESETS Y BASE (Estilos globales)
+   ======================================== */
+* {
+    box-sizing: border-box; /* Asegura que padding y borde no expandan el elemento */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9; /* Fondo gris claro y agradable */
+    color: #333;
+    padding: 20px;
+}
+
+/* Estilo general del contenedor principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff; /* El contenido principal está sobre un fondo blanco */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra sutil para darle profundidad */
+    border-radius: 12px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a; /* Azul oscuro para el título principal */
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   2. ESTILOS DEL FORMULARIO Y ENTRADA (Input-gastos)
+   ======================================== */
+#input-gastos {
+    background-color: #eef4ff; /* Un fondo azul muy suave para diferenciar la sección de acción */
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Sombra muy suave */
+}
+
+#input-gastos h2 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #bfdbfe;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+    border-color: #4f46e5; /* Azul vibrante al hacer foco */
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Botón de acción (El más importante) */
+#add-expense-btn {
+    background-color: #4f46e5; /* Color primario azul/índigo */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#add-expense-btn:hover {
+    background-color: #4338ca; /* Azul ligeramente más oscuro al pasar el ratón */
+    transform: translateY(-1px);
+}
+
+
+/* ========================================
+   3. LAYOUT DEL DASHBOARD (Resumen vs Lista)
+   ======================================== */
+
+.dashboard-container {
+    display: flex; /* Usa Flexbox para colocar resumen y lista uno al lado del otro */
+    gap: 30px; /* Espacio entre el summary y la list */
+}
+
+/* Sección de Resumen (Sidebar o Aside) */
+aside#summary {
+    flex: 1; /* Ocupa una porción definible, ejemplo: 30% */
+    min-width: 250px;
+    padding: 20px;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#summary h2 {
+    color: #374151;
+    margin-bottom: 15px;
+}
+
+/* Total gastado - debe ser grande y visible */
+#summary p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #6b7280;
+}
+
+#total-spent {
+    display: block; /* Hace que ocupe su propia línea */
+    font-size: 2.5em; /* Texto muy grande para el total */
+    font-weight: bold;
+    color: #ef4444; /* Rojo llamativo para mostrar gasto */
+}
+
+/* Resumen de categorías (Lista anidada) */
+#category-summary {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+#category-summary li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95rem;
+}
+
+/* Sección de Listado (Main content) */
+main#list-gastos {
+    flex: 3; /* Ocupa la mayor porción restante, ejemplo: 70% */
+}
+#list-gastos h2 {
+    color: #374151;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ccc;
+}
+
+
+/* ========================================
+   4. CARDS DE GASTOS (Generados por JS)
+   ======================================== */
+
+/* Estilo para cada gasto individual */
+.expense-card {
+    display: flex;
+    justify-content: space-between; /* Separa concepto y monto */
+    align-items: center;
+    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.expense-card p.category {
+    font-size: 0.9em;
+    color: #6b7280; /* Gris para categoría */
+    margin-bottom: -5px; /* Acercar la línea de categoría al concepto */
+}
+
+.expense-card h3 {
+    font-size: 1.2em;
+    margin: 5px 0;
+    color: #374151;
+}
+
+/* El monto debe ser grande y visible, color rojo (gasto) */
+.expense-card .amount {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #ef4444; /* Rojo de gasto */
+}
+
+/* Estilo para el botón de eliminar (que crearemos en JS) */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #dc2626; /* Rojo más oscuro */
+    cursor: pointer;
+    margin-left: 15px;
+    font-size: 1em;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+}
+
+
+/* ========================================
+   5. RESPONSIVIDAD (Ajustes para Móvil)
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Cuando la pantalla es pequeña, el dashboard debe ser una sola columna */
+    .dashboard-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    aside#summary {
+        min-width: auto; /* Permite que ocupe todo el ancho disponible */
+    }
+
+    /* Reducimos un poco los tamaños de fuente para pantallas pequeñas */
+    .expense-card h3 {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 480px) {
+     body {
+         padding: 10px;
+     }
+}
