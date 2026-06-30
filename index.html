@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monedero | Gestor de Gastos</title>
+    <!-- Enlace a nuestra hoja de estilos CSS -->
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div class="container">
+        <h1>💰 Mi Monedero Digital</h1>
+        
+        <!-- SECCIÓN DE ENTRADA DE DATOS (FORMULARIO) -->
+        <section id="input-gastos">
+            <h2>Registrar Nuevo Gasto</h2>
+            <form id="expense-form">
+                
+                <!-- Campo de cantidad monetaria -->
+                <div class="form-group">
+                    <label for="amount">Monto ($):</label>
+                    <input type="number" id="amount" placeholder="Ej: 50.00" required min="0" step="0.01">
+                </div>
+
+                <!-- Campo de descripción/concepto -->
+                <div class="form-group">
+                    <label for="description">Concepto:</label>
+                    <input type="text" id="description" placeholder="Ej: Café y libros" required>
+                </div>
+
+                <!-- Selector de Categoría (Podríamos hacerlo más avanzado después) -->
+                <div class="form-group">
+                    <label for="category">Categoría:</label>
+                    <select id="category" required>
+                        <option value="" disabled selected>Selecciona una categoría</option>
+                        <option value="Comida">🍔 Comida</option>
+                        <option value="Transporte">🚌 Transporte</option>
+                        <option value="Ocio">🍿 Ocio</option>
+                        <option value="Salud">💊 Salud</option>
+                        <option value="Otros">💸 Otros</option>
+                    </select>
+                </div>
+
+                <!-- Botón de acción -->
+                <button type="submit" id="add-expense-btn">Añadir Gasto</button>
+            </form>
+        </section>
+
+        <!-- SECCIÓN DE RESUMEN Y LISTADO -->
+        <div class="dashboard-container">
+            
+            <!-- Resumen Total de Gastos (Dashboard) -->
+            <aside id="summary">
+                <h2>Resumen Mensual</h2>
+                <p>Total gastado: <span id="total-spent">$0.00</span></p>
+                <!-- Aquí podríamos añadir un gráfico más adelante -->
+                <div class="stats-container">
+                    <p>Categorías:</p>
+                    <ul id="category-summary">
+                        <!-- Los subtotales por categoría se inyectarán aquí por JS -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Contenedor donde se listan todos los gastos -->
+            <main id="list-gastos">
+                <h2>Mis Gastos Registrados</h2>
+                <!-- Aquí es donde JavaScript va a generar las tarjetas de gasto -->
+                <div id="expense-list">
+                    <!-- Ejemplo de tarjeta (esto lo borrará JS al cargar la página) -->
+                    <div class="expense-card" style="display: none;"> 
+                        <p class="category">[Categoría]</p>
+                        <h3>[Concepto]</h3>
+                        <p class="amount">-$15.00</p>
+                        <!-- Botón para eliminar gasto, que pondremos después -->
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Enlace a nuestra lógica JavaScript (Debe ir antes de cerrar el body) -->
+    <script src="script.js"></script> 
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monedero | Gestor de Gastos</title>
+    <!-- Enlace a nuestra hoja de estilos CSS -->
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div class="container">
+        <h1>💰 Mi Monedero Digital</h1>
+        
+        <!-- SECCIÓN DE ENTRADA DE DATOS (FORMULARIO) -->
+        <section id="input-gastos">
+            <h2>Registrar Nuevo Gasto</h2>
+            <form id="expense-form">
+                
+                <!-- Campo de cantidad monetaria -->
+                <div class="form-group">
+                    <label for="amount">Monto ($):</label>
+                    <input type="number" id="amount" placeholder="Ej: 50.00" required min="0" step="0.01">
+                </div>
+
+                <!-- Campo de descripción/concepto -->
+                <div class="form-group">
+                    <label for="description">Concepto:</label>
+                    <input type="text" id="description" placeholder="Ej: Café y libros" required>
+                </div>
+
+                <!-- Selector de Categoría (Podríamos hacerlo más avanzado después) -->
+                <div class="form-group">
+                    <label for="category">Categoría:</label>
+                    <select id="category" required>
+                        <option value="" disabled selected>Selecciona una categoría</option>
+                        <option value="Comida">🍔 Comida</option>
+                        <option value="Transporte">🚌 Transporte</option>
+                        <option value="Ocio">🍿 Ocio</option>
+                        <option value="Salud">💊 Salud</option>
+                        <option value="Otros">💸 Otros</option>
+                    </select>
+                </div>
+
+                <!-- Botón de acción -->
+                <button type="submit" id="add-expense-btn">Añadir Gasto</button>
+            </form>
+        </section>
+
+        <!-- SECCIÓN DE RESUMEN Y LISTADO -->
+        <div class="dashboard-container">
+            
+            <!-- Resumen Total de Gastos (Dashboard) -->
+            <aside id="summary">
+                <h2>Resumen Mensual</h2>
+                <p>Total gastado: <span id="total-spent">$0.00</span></p>
+                <!-- Aquí podríamos añadir un gráfico más adelante -->
+                <div class="stats-container">
+                    <p>Categorías:</p>
+                    <ul id="category-summary">
+                        <!-- Los subtotales por categoría se inyectarán aquí por JS -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Contenedor donde se listan todos los gastos -->
+            <main id="list-gastos">
+                <h2>Mis Gastos Registrados</h2>
+                <!-- Aquí es donde JavaScript va a generar las tarjetas de gasto -->
+                <div id="expense-list">
+                    <!-- Ejemplo de tarjeta (esto lo borrará JS al cargar la página) -->
+                    <div class="expense-card" style="display: none;"> 
+                        <p class="category">[Categoría]</p>
+                        <h3>[Concepto]</h3>
+                        <p class="amount">-$15.00</p>
+                        <!-- Botón para eliminar gasto, que pondremos después -->
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Enlace a nuestra lógica JavaScript (Debe ir antes de cerrar el body) -->
+    <script src="script.js"></script> 
+</body>
+</html>
